@@ -1,15 +1,1 @@
-function loadSection(sectionId, file) {
-    fetch(file)
-        .then(response => response.text())
-        .then(data => {
-            document.getElementById(sectionId).innerHTML = data;
-        })
-        .catch(error => console.error('Error loading section:', error));
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    loadSection('hero', 'hero.html');
-    loadSection('intro', 'intro.html');
-    loadSection('services', 'services.html');
-    loadSection('footer', 'footer.html');
-});
+document.addEventListener('DOMContentLoaded',()=>{const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.main-nav');if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});}document.querySelectorAll('form[data-mailto]').forEach(form=>form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);const subject=encodeURIComponent(form.dataset.subject||'Αίτημα μέσω ιστοσελίδας EcoPower Consulting');const body=encodeURIComponent([...data.entries()].map(([key,value])=>key+': '+value).join('\n'));window.location.href='mailto:info@ecopowerconsulting.gr?subject='+subject+'&body='+body;}));});
