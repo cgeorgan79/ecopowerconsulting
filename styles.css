@@ -63,3 +63,8 @@
 @media (min-width:1231px) and (max-width:1400px){.site-header{gap:16px}.main-nav{gap:10px;font-size:11px}}
 @media (max-width:1230px){.site-header{padding:10px 24px;gap:12px;flex-wrap:wrap}.menu-toggle{display:block}.main-nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:10px 0 15px;gap:9px;font-size:14px}.main-nav.open{display:flex}.main-nav a{padding:8px}.main-nav .nav-contact{display:block;text-align:center}.main-nav .nav-consulting{justify-content:center;margin:5px 0}}
 @media (max-width:780px){.site-header{padding:10px 20px}}
+
+/* Custom Consulting service graphics: seven unique tiles from a single lightweight sprite. */
+.consulting-services .card-icon.consulting-icon{display:block;width:104px;height:104px;border-radius:16px;background-image:url("consulting-service-icons.webp");background-size:400% 200%;background-repeat:no-repeat;background-color:#f9f6fc}
+.consulting-icon--market{background-position:0% 0%}.consulting-icon--ppa{background-position:33.333333% 0%}.consulting-icon--procurement{background-position:66.666667% 0%}.consulting-icon--risk{background-position:100% 0%}.consulting-icon--regulation{background-position:0% 100%}.consulting-icon--licensing{background-position:33.333333% 100%}.consulting-icon--renewables{background-position:66.666667% 100%}
+@media (max-width:780px){.consulting-services .card-icon.consulting-icon{width:90px;height:90px;border-radius:14px}}
