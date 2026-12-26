@@ -89,3 +89,31 @@
 @media(max-width:980px) and (min-width:781px){.consulting-services .card{grid-template-columns:84px minmax(0,1fr);padding:24px;column-gap:14px}.consulting-services .card>.consulting-icon{width:84px;height:84px}}
 @media(max-width:780px){.consulting-services .card{grid-template-columns:90px minmax(0,1fr);column-gap:16px}}
 @media(max-width:480px){.consulting-services .card{grid-template-columns:72px minmax(0,1fr);padding:21px 17px;column-gap:12px}.consulting-services .card>.consulting-icon{width:72px;height:72px;border-radius:12px}.consulting-services .card>h3{font-size:17px}.consulting-services .card>p{font-size:14px}}
+
+/* Evidence-based energy-saving figures */
+.savings-section{padding-top:0}
+.savings-intro{max-width:920px;margin-bottom:24px}
+.savings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0}
+.savings-card{min-width:0;padding:23px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 8px 26px #2b164009}
+.savings-card h3{margin:0 0 15px;font-size:18px;line-height:1.35}
+.savings-detail{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.savings-value{display:block;color:#317923;font-size:clamp(23px,2.4vw,32px);line-height:1.18;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.savings-scope{color:var(--purple);font-size:14px;font-weight:700;line-height:1.4;overflow-wrap:break-word}
+.savings-detail .savings-context{font-size:13px;line-height:1.55;margin:0;color:var(--muted)}
+.savings-source{display:inline-block;font-size:11px;line-height:1.4;color:#4b197d;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;margin-top:3px}
+.equipment-grid-with-savings .equipment-copy{display:flex;flex-direction:column;gap:0}
+.equipment-grid-with-savings .savings-detail{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
+.equipment-grid-with-savings .savings-value{font-size:25px}
+.equipment-grid-with-savings .savings-scope{font-size:12px}
+.equipment-grid-with-savings .savings-context{font-size:12px}
+.savings-example{margin:24px 0;padding:24px;background:#f4faef;border:1px solid #dcecd2;border-radius:16px}
+.savings-example h3{margin:0 0 10px;font-size:18px}
+.savings-example p{margin:0 0 12px;font-size:14px}
+.savings-example-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.savings-example-results>div{background:white;border:1px solid #e0eadb;border-radius:12px;min-width:0;padding:14px}
+.savings-example-results strong{display:block;color:#317923;font-size:clamp(20px,2.4vw,28px);line-height:1.3;letter-spacing:-.035em}
+.savings-example-results span{display:block;color:var(--purple);font-weight:600;font-size:12px;line-height:1.4;margin-top:5px}
+.savings-example .savings-example-note{font-size:12px;margin:0}
+.savings-more a{font-size:14px;color:var(--purple);font-weight:600;text-underline-offset:3px}
+@media(max-width:850px){.savings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.savings-grid,.equipment-grid-with-savings,.savings-example-results{grid-template-columns:1fr}.savings-section{padding-top:0}.savings-card,.savings-example{padding:18px}.equipment-grid-with-savings .equipment-copy{padding:16px}.equipment-grid-with-savings img{height:160px}.equipment-grid-with-savings .equipment-copy h3{font-size:16px}.equipment-grid-with-savings .equipment-copy p{font-size:13px}.savings-example-results{gap:8px}}
