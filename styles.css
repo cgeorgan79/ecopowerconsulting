@@ -70,13 +70,13 @@
 @media (max-width:780px){.consulting-services .card-icon.consulting-icon{width:90px;height:90px;border-radius:14px}}
 
 /* South/SEE Electricity Market Report announcement – gentle, finite attention pulse. */
-.report-banner{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:22px;padding:17px 19px;border:1px solid #6c3b9b;border-left:4px solid #62b63d;border-radius:13px;background:transparent;color:var(--purple);text-decoration:none;box-shadow:0 6px 16px #30134d13;animation:report-banner-pulse 1.55s ease-in-out 3}
+.report-banner{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:22px;padding:17px 19px;width:min(100%,410px);justify-self:start;border:1px solid #b71c1c;border-radius:13px;background:transparent;color:var(--purple);text-decoration:none;box-shadow:0 6px 16px #30134d13;animation:report-banner-pulse 1.55s ease-in-out 3}
 .report-banner-kicker{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:850;letter-spacing:.13em;color:#4b8c2f}
 .report-indicator{width:9px;height:9px;background:#82d854;border-radius:50%;box-shadow:0 0 0 3px #82d85425;animation:report-indicator-pulse 1.55s ease-in-out 3}
 .report-banner strong{font-size:clamp(16px,1.7vw,21px);line-height:1.28;letter-spacing:-.02em;color:var(--purple)}
 .report-banner-action{font-size:12px;font-weight:750;color:var(--purple)}
-.report-banner:hover,.report-banner:focus-visible{background:transparent;outline:2px solid #62b63d;outline-offset:3px;animation:none}
-@keyframes report-banner-pulse{0%,100%{box-shadow:0 6px 16px #30134d13}50%{box-shadow:0 0 0 4px #62b63d40,0 9px 24px #30134d29}}
+.report-banner:hover,.report-banner:focus-visible{background:transparent;outline:2px solid #b71c1c;outline-offset:3px;animation:none}
+@keyframes report-banner-pulse{0%,100%{border-color:#b71c1c;box-shadow:0 6px 16px #30134d13}50%{border-color:#ef4444;box-shadow:0 0 0 3px #ef444445,0 6px 16px #30134d18}}
 @keyframes report-indicator-pulse{0%,100%{box-shadow:0 0 0 3px #82d85425}50%{box-shadow:0 0 0 7px #82d85415}}
 @media(prefers-reduced-motion:reduce){.report-banner,.report-indicator{animation:none}}
 
