@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       ad_user_data:value.marketing?'granted':'denied',
       ad_personalization:value.marketing?'granted':'denied'
     });
+    window.dataLayer.push({event:'ecopower_consent_update',analytics_storage:value.analytics?'granted':'denied',ad_storage:value.marketing?'granted':'denied'});
     localStorage.setItem(key,JSON.stringify(value));
     banner.hidden=true;modal.hidden=true;
     document.documentElement.dataset.cookieAnalytics=value.analytics?'granted':'denied';
@@ -48,6 +49,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       ad_user_data:existing.marketing?'granted':'denied',
       ad_personalization:existing.marketing?'granted':'denied'
     });
+    window.dataLayer.push({event:'ecopower_consent_update',analytics_storage:existing.analytics?'granted':'denied',ad_storage:existing.marketing?'granted':'denied'});
   }
   else banner.hidden=false;
   document.getElementById('cookie-accept')?.addEventListener('click',()=>apply({analytics:true,marketing:true}));
