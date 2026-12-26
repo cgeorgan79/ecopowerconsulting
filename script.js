@@ -1,14 +1,3 @@
-// Google Consent Mode v2 defaults. No Google tag or advertising pixel is loaded until a measurement ID is configured.
-window.dataLayer = window.dataLayer || [];
-function gtag(){window.dataLayer.push(arguments);}
-gtag('consent','default',{
-  ad_storage:'denied',
-  ad_user_data:'denied',
-  ad_personalization:'denied',
-  analytics_storage:'denied',
-  functionality_storage:'granted',
-  security_storage:'granted'
-});
 document.addEventListener('DOMContentLoaded',()=>{
   // Privacy-conscious conversion-intent events. Configure matching triggers in Google Tag Manager.
   document.addEventListener('click',event=>{
