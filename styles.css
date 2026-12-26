@@ -50,3 +50,6 @@
 .equipment-note{font-size:11px!important;color:var(--muted);font-style:italic}
 @media(max-width:980px){.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.equipment-card img{height:112px}.equipment-copy{padding:11px}.equipment-copy h3{font-size:14px}.equipment-copy p{font-size:11px}}
+
+/* Remove the thin divider beneath the sticky header/logo */
+.site-header{border-bottom:0}
