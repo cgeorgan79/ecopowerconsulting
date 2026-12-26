@@ -15,7 +15,47 @@ document.addEventListener('DOMContentLoaded',()=>{
       });
     });
   });
-const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.main-nav');if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});}document.querySelectorAll('form[data-mailto]').forEach(form=>form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);const subject=encodeURIComponent(form.dataset.subject||'Αίτημα μέσω ιστοσελίδας EcoPower Consulting');const body=encodeURIComponent([...data.entries()].map(([key,value])=>key+': '+value).join('\n'));window.location.href='mailto:info@ecopowerconsulting.gr?subject='+subject+'&body='+body;}));});
+  const toggle=document.querySelector('.menu-toggle');
+  const nav=document.querySelector('.main-nav');
+  if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});}
+
+  const english=document.documentElement.lang==='en';
+  const epcService=english?'Energy Performance Certificate (EPC)':'Έκδοση ΠΕΑ';
+  const epcSubject=english?'Request for EPC issuance':'Αίτημα έκδοσης ΠΕΑ';
+  const epcIntro=english
+    ? 'Hello,\n\nI would like to request an Energy Performance Certificate (EPC) for my property.'
+    : 'Καλησπέρα σας,\n\nΕνδιαφέρομαι για την έκδοση Πιστοποιητικού Ενεργειακής Απόδοσης (ΠΕΑ) για το ακίνητό μου.';
+  const epcDetails=english
+    ? 'Property location:\nProperty type:\nApproximate area (sq. m.):\nPurpose (sale / rental / other):\nTelephone:'
+    : 'Περιοχή ακινήτου:\nΕίδος ακινήτου:\nΤετραγωνικά μέτρα (περίπου):\nΣκοπός έκδοσης (πώληση / μίσθωση / άλλο):\nΤηλέφωνο επικοινωνίας:';
+  const epcClosing=english
+    ? 'Please inform me about the required documents, availability and cost.\n\nThank you.'
+    : 'Παρακαλώ ενημερώστε με για τα απαιτούμενα δικαιολογητικά, τη διαθεσιμότητα και το κόστος.\n\nΕυχαριστώ πολύ.';
+  const mailto=(subject,body)=>'mailto:info@ecopowerconsulting.gr?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.replace(/\r?\n/g,'\r\n'));
+  const localEmailLinks=[...document.querySelectorAll('a[href^="mailto:info@ecopowerconsulting.gr"]')];
+  const originalEmailLinks=localEmailLinks.map(link=>link.getAttribute('href'));
+  const epcPage=/\/pea\.html$/.test(location.pathname);
+  const applyEpcContext=()=>{
+    const epcContext=epcPage||location.hash==='#pea-form';
+    localEmailLinks.forEach((link,i)=>link.setAttribute('href',epcContext?mailto(epcSubject,[epcIntro,epcDetails,epcClosing].join('\n\n')):originalEmailLinks[i]));
+    if(location.hash==='#pea-form'){
+      const service=document.querySelector('form[data-mailto] #request');
+      if(service)service.value=epcService;
+    }
+  };
+  applyEpcContext();
+  window.addEventListener('hashchange',applyEpcContext);
+
+  document.querySelectorAll('form[data-mailto]').forEach(form=>form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const data=new FormData(form);
+    const isEpc=data.get(english?'Service':'Υπηρεσία')===epcService;
+    const details=[...data.entries()].map(([key,value])=>key+': '+value).join('\n');
+    const subject=isEpc?epcSubject:(form.dataset.subject||'Αίτημα μέσω ιστοσελίδας EcoPower Consulting');
+    const body=isEpc?[epcIntro,details,epcClosing].join('\n\n'):details;
+    window.location.href=mailto(subject,body);
+  }));
+});
 document.addEventListener('DOMContentLoaded',()=>{
   const banner=document.getElementById('cookie-banner');
   const modal=document.getElementById('cookie-modal');
