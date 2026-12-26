@@ -53,3 +53,8 @@
 
 /* Remove the thin divider beneath the sticky header/logo */
 .site-header{border-bottom:0}
+
+/* Home hero: show the exact building and energy scale from the supplied flyer. */
+.hero-art.hero-photo{width:100%;min-width:0;height:auto;aspect-ratio:555/486;align-self:center;border-radius:24px;background:#eef0ed}
+.hero-art.hero-photo::before,.hero-art.hero-photo::after{display:none}
+.hero-photo img{display:block;position:absolute;max-width:none;width:190.0900901%;height:auto;left:-90.0900901%;top:-30.8641975%}
