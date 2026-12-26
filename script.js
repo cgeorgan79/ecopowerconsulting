@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('[data-cookie-settings]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();openSettings();}));
   document.querySelectorAll('.site-footer').forEach(footer=>{
     if(!footer.querySelector('[data-cookie-settings]')){
-      const link=document.createElement('a');link.href='#cookie-settings';link.textContent='Ρυθμίσεις cookies';link.className='cookie-settings-link';link.setAttribute('data-cookie-settings','');link.addEventListener('click',event=>{event.preventDefault();openSettings();});footer.appendChild(link);
+      const link=document.createElement('a');link.href='#cookie-settings';link.textContent=document.documentElement.lang==='en'?'Cookie settings':'Ρυθμίσεις cookies';link.className='cookie-settings-link';link.setAttribute('data-cookie-settings','');link.addEventListener('click',event=>{event.preventDefault();openSettings();});footer.appendChild(link);
     }
   });
 });
