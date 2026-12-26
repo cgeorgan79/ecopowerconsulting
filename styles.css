@@ -79,3 +79,13 @@
 @keyframes report-banner-pulse{0%,100%{box-shadow:0 6px 16px #30134d13}50%{box-shadow:0 0 0 4px #62b63d40,0 9px 24px #30134d29}}
 @keyframes report-indicator-pulse{0%,100%{box-shadow:0 0 0 3px #82d85425}50%{box-shadow:0 0 0 7px #82d85415}}
 @media(prefers-reduced-motion:reduce){.report-banner,.report-indicator{animation:none}}
+
+/* Consulting service card layout: image left, heading and copy right. */
+.consulting-services .card{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:20px;row-gap:8px;align-items:start;align-content:start}
+.consulting-services .card>.consulting-icon{grid-column:1;grid-row:1/span 2}
+.consulting-services .card>h3{grid-column:2;grid-row:1;margin:0;line-height:1.25;overflow-wrap:break-word}
+.consulting-services .card>p{grid-column:2;grid-row:2;margin:0;min-width:0;overflow-wrap:break-word}
+.consulting-services .card>.report-banner{grid-column:1/-1;grid-row:3;margin-top:12px}
+@media(max-width:980px) and (min-width:781px){.consulting-services .card{grid-template-columns:84px minmax(0,1fr);padding:24px;column-gap:14px}.consulting-services .card>.consulting-icon{width:84px;height:84px}}
+@media(max-width:780px){.consulting-services .card{grid-template-columns:90px minmax(0,1fr);column-gap:16px}}
+@media(max-width:480px){.consulting-services .card{grid-template-columns:72px minmax(0,1fr);padding:21px 17px;column-gap:12px}.consulting-services .card>.consulting-icon{width:72px;height:72px;border-radius:12px}.consulting-services .card>h3{font-size:17px}.consulting-services .card>p{font-size:14px}}
