@@ -65,8 +65,8 @@
 @media (max-width:780px){.site-header{padding:10px 20px}}
 
 /* Custom Consulting service graphics: seven unique tiles from a single lightweight sprite. */
-.consulting-services .card-icon.consulting-icon{display:block;width:104px;height:104px;border-radius:16px;background-image:url("consulting-service-icons.webp");background-size:400% 200%;background-repeat:no-repeat;background-color:#f9f6fc}
-.consulting-icon--market{background-position:0% 0%}.consulting-icon--ppa{background-position:33.333333% 0%}.consulting-icon--procurement{background-position:66.666667% 0%}.consulting-icon--risk{background-position:100% 0%}.consulting-icon--regulation{background-position:0% 100%}.consulting-icon--licensing{background-position:33.333333% 100%}.consulting-icon--renewables{background-position:66.666667% 100%}
+.consulting-services .card-icon.consulting-icon{display:block;width:104px;height:104px;border-radius:16px;background-image:url("consulting-service-icons.webp");background-size:400% 200%;background-repeat:no-repeat; background-position:var(--consulting-icon-position,0% 0%);background-color:#f9f6fc}
+.consulting-icon--market{--consulting-icon-position:0% 0%}.consulting-icon--ppa{--consulting-icon-position:33.333333% 0%}.consulting-icon--procurement{--consulting-icon-position:66.666667% 0%}.consulting-icon--risk{--consulting-icon-position:100% 0%}.consulting-icon--regulation{--consulting-icon-position:0% 100%}.consulting-icon--licensing{--consulting-icon-position:33.333333% 100%}.consulting-icon--renewables{--consulting-icon-position:66.666667% 100%}
 @media (max-width:780px){.consulting-services .card-icon.consulting-icon{width:90px;height:90px;border-radius:14px}}
 
 /* South/SEE Electricity Market Report announcement – gentle, finite attention pulse. */
