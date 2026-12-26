@@ -117,3 +117,10 @@
 .savings-more a{font-size:14px;color:var(--purple);font-weight:600;text-underline-offset:3px}
 @media(max-width:850px){.savings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:500px){.savings-grid,.equipment-grid-with-savings,.savings-example-results{grid-template-columns:1fr}.savings-section{padding-top:0}.savings-card,.savings-example{padding:18px}.equipment-grid-with-savings .equipment-copy{padding:16px}.equipment-grid-with-savings img{height:160px}.equipment-grid-with-savings .equipment-copy h3{font-size:16px}.equipment-grid-with-savings .equipment-copy p{font-size:13px}.savings-example-results{gap:8px}}
+
+/* Moved illustrated energy measures to the dedicated upgrade page. */
+.savings-section .equipment-grid-with-savings{margin-top:24px}
+.savings-additional{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start;margin:23px 0}
+.savings-additional h3{margin:0}
+.savings-section .equipment-grid-with-savings .equipment-copy h3{font-size:16px}
+@media(max-width:500px){.savings-additional{grid-template-columns:1fr;gap:12px}}
