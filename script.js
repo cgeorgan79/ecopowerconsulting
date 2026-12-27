@@ -130,8 +130,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   const format=new Intl.NumberFormat(english?'en-IE':'el-GR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
   const money=cents=>format.format(cents/100);
   const quote=calculator.querySelector('a.button');
-  const promoType=calculator.querySelector('[data-pea-promo-type]');
-  const promoMessage=calculator.querySelector('[data-pea-promo-message]');
   const totalLabel=calculator.querySelector('[data-pea-total-label]');
   const totalPanel=calculator.querySelector('.pea-calc-total');
   const getArea=()=>{
@@ -142,10 +140,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   };
   const render=()=>{
     const {area,unsupported,valid}=getArea();
-    const eligible=valid&&area>130&&promoType?.value==='attica-apartment';
-    if(promoMessage)promoMessage.hidden=!eligible;
-    if(totalPanel)totalPanel.classList.toggle('is-promotion',eligible);
-    if(totalLabel)totalLabel.textContent=eligible?(english?'Special offer price':'Ειδική τιμή προσφοράς'):(english?'Indicative total cost':'Ενδεικτικό συνολικό κόστος');
+    if(totalPanel)totalPanel.classList.remove('is-promotion');
+    if(totalLabel)totalLabel.textContent=english?'Indicative total cost':'Ενδεικτικό συνολικό κόστος';
     field.setAttribute('aria-invalid',String(!valid));
     error.hidden=valid;
     error.textContent=unsupported
@@ -157,7 +153,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       return;
     }
     const standardFeeCents=area<=60?6000:area<=130?Math.round(area*100):area<=200?Math.max(14000,Math.round(area*90)):20000;
-    const feeCents=eligible?Math.round(standardFeeCents*80/100):standardFeeCents;
+    const feeCents=standardFeeCents;
     const vatCents=Math.round(feeCents*24/100);
     const stampCents=1000;
     fee.textContent=money(feeCents);
