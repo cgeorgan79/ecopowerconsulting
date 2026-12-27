@@ -106,3 +106,38 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
   });
 });
+
+/* Indicative EPC quote: all amounts are rounded in euro cents. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const calculator=document.querySelector('[data-pea-calculator]');
+  if(!calculator)return;
+  const field=calculator.querySelector('[data-pea-area]');
+  const total=calculator.querySelector('[data-pea-total]');
+  const fee=calculator.querySelector('[data-pea-fee]');
+  const vat=calculator.querySelector('[data-pea-vat]');
+  const stamp=calculator.querySelector('[data-pea-stamp]');
+  const error=calculator.querySelector('[data-pea-error]');
+  const english=document.documentElement.lang==='en';
+  const format=new Intl.NumberFormat(english?'en-IE':'el-GR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
+  const money=cents=>format.format(cents/100);
+  const render=()=>{
+    const raw=field.value.trim();
+    const area=Number(raw.replace(',','.'));
+    const valid=/^\d+(?:[.,]\d{1,2})?$/.test(raw)&&Number.isFinite(area)&&area>0&&area<=1000000;
+    field.setAttribute('aria-invalid',String(!valid));
+    error.hidden=valid;
+    if(!valid){
+      [total,fee,vat,stamp].forEach(element=>element.textContent='—');
+      return;
+    }
+    const feeCents=area<=60?6000:area<=120?Math.round(area*100):Math.max(12000,Math.round(area*90));
+    const vatCents=Math.round(feeCents*24/100);
+    const stampCents=area<=250?1000:3000;
+    fee.textContent=money(feeCents);
+    vat.textContent=money(vatCents);
+    stamp.textContent=money(stampCents);
+    total.textContent=money(feeCents+vatCents+stampCents);
+  };
+  field.addEventListener('input',render);
+  render();
+});
