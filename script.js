@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       [total,fee,vat,stamp].forEach(element=>element.textContent='—');
       return;
     }
-    const feeCents=area<=60?6000:area<=120?Math.round(area*100):Math.max(12000,Math.round(area*90));
+    const feeCents=area<=60?6000:area<=120?Math.max(6000,Math.round(area*90)):Math.max(10800,Math.round(area*80));
     const vatCents=Math.round(feeCents*24/100);
     const stampCents=1000;
     fee.textContent=money(feeCents);
