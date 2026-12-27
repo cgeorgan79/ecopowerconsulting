@@ -107,8 +107,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
 });
 
-/* Indicative EPC quote: all amounts are rounded in euro cents. */
+/* EPC funnel interactions: dataLayer only; no personal data or input values. */
 document.addEventListener('DOMContentLoaded',()=>{
+  const pushEpcEvent=event=>{
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event,page_path:location.pathname});
+  };
+  document.querySelectorAll('a[href="pea.html#pea-price-heading"]').forEach(link=>{
+    link.addEventListener('click',()=>pushEpcEvent('ecopower_pea_calculator_click'));
+  });
+
+  /* Indicative EPC quote: all amounts are rounded in euro cents. */
   const calculator=document.querySelector('[data-pea-calculator]');
   if(!calculator)return;
   const field=calculator.querySelector('[data-pea-area]');
@@ -121,12 +130,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   const format=new Intl.NumberFormat(english?'en-IE':'el-GR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
   const money=cents=>format.format(cents/100);
   const quote=calculator.querySelector('a.button');
-  const render=()=>{
+  const getArea=()=>{
     const raw=field.value.trim();
     const area=Number(raw.replace(',','.'));
     const numeric=/^\d+(?:[.,]\d{1,2})?$/.test(raw)&&Number.isFinite(area)&&area>0;
-    const unsupported=numeric&&area>250;
-    const valid=numeric&&area<=250;
+    return {area,unsupported:numeric&&area>250,valid:numeric&&area<=250};
+  };
+  const render=()=>{
+    const {area,unsupported,valid}=getArea();
     field.setAttribute('aria-invalid',String(!valid));
     error.hidden=valid;
     error.textContent=unsupported
@@ -145,6 +156,24 @@ document.addEventListener('DOMContentLoaded',()=>{
     stamp.textContent=money(stampCents);
     total.textContent=money(feeCents+vatCents+stampCents);
   };
-  field.addEventListener('input',render);
+  let edited=false,trackedUse=false,useTimer;
+  const trackUse=()=>{
+    clearTimeout(useTimer);
+    if(!edited||trackedUse||!getArea().valid)return;
+    trackedUse=true;
+    pushEpcEvent('ecopower_pea_calculator_use');
+  };
+  field.addEventListener('input',()=>{
+    edited=true;
+    render();
+    clearTimeout(useTimer);
+    if(!trackedUse&&getArea().valid)useTimer=setTimeout(trackUse,600);
+  });
+  field.addEventListener('change',trackUse);
+  if(quote)quote.addEventListener('click',()=>{
+    if(getArea().unsupported)return;
+    trackUse();
+    pushEpcEvent('ecopower_pea_quote_click');
+  });
   render();
 });
