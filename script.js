@@ -120,19 +120,26 @@ document.addEventListener('DOMContentLoaded',()=>{
   const english=document.documentElement.lang==='en';
   const format=new Intl.NumberFormat(english?'en-IE':'el-GR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
   const money=cents=>format.format(cents/100);
+  const quote=calculator.querySelector('a.button');
   const render=()=>{
     const raw=field.value.trim();
     const area=Number(raw.replace(',','.'));
-    const valid=/^\d+(?:[.,]\d{1,2})?$/.test(raw)&&Number.isFinite(area)&&area>0&&area<=1000000;
+    const numeric=/^\d+(?:[.,]\d{1,2})?$/.test(raw)&&Number.isFinite(area)&&area>0;
+    const unsupported=numeric&&area>250;
+    const valid=numeric&&area<=250;
     field.setAttribute('aria-invalid',String(!valid));
     error.hidden=valid;
+    error.textContent=unsupported
+      ? (english?'We provide Class A EPCs for properties up to and including 250 m².':'Αναλαμβάνουμε ΠΕΑ Α΄ Τάξης για ακίνητα έως και 250 τ.μ.')
+      : (english?'Enter a valid floor area (up to two decimal places).':'Συμπληρώστε έγκυρο εμβαδόν (με έως δύο δεκαδικά ψηφία).');
+    if(quote)quote.style.display=unsupported?'none':'';
     if(!valid){
       [total,fee,vat,stamp].forEach(element=>element.textContent='—');
       return;
     }
     const feeCents=area<=60?6000:area<=120?Math.round(area*100):Math.max(12000,Math.round(area*90));
     const vatCents=Math.round(feeCents*24/100);
-    const stampCents=area<=250?1000:3000;
+    const stampCents=1000;
     fee.textContent=money(feeCents);
     vat.textContent=money(vatCents);
     stamp.textContent=money(stampCents);
