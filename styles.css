@@ -174,9 +174,10 @@
 .pea-promo{color:var(--purple)}
 .pea-promo-home{display:grid;gap:4px;padding:13px 15px;border-left:3px solid var(--green);border-radius:0 12px 12px 0;background:#f6f2fa;max-width:530px;margin:18px 0 0}
 .pea-promo-line{display:flex;align-items:baseline;gap:5px 8px;flex-wrap:wrap;font-size:13px;font-weight:650;line-height:1.35}
+.pea-promo-line strong,.pea-promo-line strong+span{color:#317923}
 .pea-promo-line strong{font-size:clamp(28px,3vw,38px);font-weight:850;letter-spacing:-.04em;line-height:1.12;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pea-promo .pea-promo-total{margin:0;color:var(--ink);font-size:15px;line-height:1.4;font-weight:650}
-.pea-promo-total strong{font-size:1.2em;white-space:nowrap;color:var(--purple);font-variant-numeric:tabular-nums}
+.pea-promo .pea-promo-total{margin:0;color:#317923;font-size:15px;line-height:1.4;font-weight:650}
+.pea-promo-total strong{font-size:1.2em;white-space:nowrap;color:#317923;font-variant-numeric:tabular-nums}
 .pea-promo-home .text-link{margin-top:4px;width:fit-content}
 .pea-promo-calculator{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line);display:grid;gap:4px}
 .pea-promo-calculator .pea-promo-caption{margin:0;color:var(--muted);font-size:13px;font-weight:750}
