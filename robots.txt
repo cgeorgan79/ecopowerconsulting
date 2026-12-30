@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # The privacy policy is intentionally excluded from search results.
-Sitemap: https://www.ecopowerconsulting.gr/sitemap.xml
+Sitemap: https://ecopowerconsulting.gr/sitemap.xml
