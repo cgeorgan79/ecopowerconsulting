@@ -175,7 +175,6 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!trackedUse&&getArea().valid)useTimer=setTimeout(trackUse,600);
   });
   field.addEventListener('change',trackUse);
-  if(promoType)promoType.addEventListener('change',render);
   if(quote)quote.addEventListener('click',()=>{
     if(getArea().unsupported)return;
     trackUse();
